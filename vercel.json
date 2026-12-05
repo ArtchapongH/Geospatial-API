@@ -1,17 +1,8 @@
 {
-  "installCommand": "npm install --prefix client && npm install --prefix server",
-  "buildCommand": "npm run build --prefix client",
-  "outputDirectory": "client/build",
-  "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": "/api"
-    }
-  ],
-  "functions": {
-    "api/index.js": {
-      "maxDuration": 30,
-      "includeFiles": "server/**"
-    }
-  }
+  "_comment": "This file is NOT USED for the two-project deployment setup.",
+  "_comment2": "Client project uses Root Directory: client (no special vercel.json needed)",
+  "_comment3": "Server project uses Root Directory: server (uses server/vercel.json)",
+  "_comment4": "See DEPLOYMENT_GUIDE.md for detailed instructions",
+  "installCommand": "echo 'Not used - see DEPLOYMENT_GUIDE.md'",
+  "buildCommand": "echo 'Not used - see DEPLOYMENT_GUIDE.md'"
 }
