@@ -4,6 +4,10 @@ const pool = require('../db/database');
 
 router.get('/', async (req, res) => {
     try {
+        if (!process.env.CONNECTION_STRING) {
+            return res.status(500).json({ error: 'CONNECTION_STRING is not set' });
+        }
+
         const simplify = Number(req.query.simplify ?? 0.005);
         const precision = Number.parseInt(req.query.precision ?? '5', 10);
 
