@@ -7,13 +7,27 @@ const thaAdminRoutes = require('./routes/tha_admin');
 const app = express();
 
 app.set('json spaces', 2);
-app.use(cors());
+
+// CORS configuration for Vercel
+app.use(cors({
+    origin: [
+        'http://localhost:3000',
+        'https://client-6g88whvvnys-artchaponghasas2026.vercel.app',
+        /^https:\/\/.*\.vercel\.app$/  // Allow all Vercel preview deployments
+    ],
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    credentials: true,
+    optionsSuccessStatus: 200
+}));
+
 app.use(express.json());
 
 app.get('/health', (_req, res) => {
+    res.setHeader('Access-Control-Allow-Origin', '*');
     res.json({ ok: true });
 });
 app.get('/api/health', (_req, res) => {
+    res.setHeader('Access-Control-Allow-Origin', '*');
     res.json({ ok: true });
 });
 
